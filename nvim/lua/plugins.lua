@@ -151,8 +151,6 @@ vim.lsp.config.clangd = {
     "--header-insertion=never",
   },
   filetypes = { "c", "cpp", "objc", "objcpp" },
-  -- compile_commands.json (e.g. via `bear -- make`) or a plain compile_flags.txt
-  -- both work as root markers; falls back to .git if neither exists yet.
   root_markers = { ".clangd", "compile_commands.json", "compile_flags.txt", ".git" },
 }
 

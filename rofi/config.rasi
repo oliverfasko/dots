@@ -1,53 +1,103 @@
-@import "colors.rasi"
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    location: 0;
+    disable-history: false;
+    hide-scrollbar: true;
+    display-drun: " Apps ";
+}
 
+@theme "/dev/null"
 
+* {
+    bg-col:  #2e3440;
+    bg-col-light: #3b4252;
+    fg-col: #d8dee9;
+    accent-col: #4c566a;
+    border-col: #fe8019;
+    border-col-light: #665c54;
+    
+    background-color: @bg-col;
+    text-color: @fg-col;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
 
 window {
-    width: 30%;
-    height: 38%;
+    background-color: @bg-col;
+    location: center;
+    anchor: center;
+    width: 500px;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 6px;
+}
+
+mainbox {
+    background-color: @bg-col;
+    children: [ inputbar, listview ];
+    spacing: 10px;
+    padding: 20px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    background-color: @bg-col-light;
+    border-radius: 8px;
+    padding: 10px;
+    spacing: 10px;
+}
+
+prompt {
+    background-color: @bg-col-light;
+    text-color: #d08770;
+    border-radius: 8px;
+    padding: 0 10px 0 0;
 }
 
 entry {
+    background-color: @bg-col-light;
+    text-color: @fg-col;
+    border-radius: 8px;
+    padding: 0 0 0 10px;
     placeholder: "Search...";
-    cursor: pointer;
-}
-
-
-inputbar {
-    padding:    1px;
-    spacing:    0px;
-    text-color: var(normal-foreground);
-    children:   [ prompt,textbox-prompt-colon,entry, overlay];
-}
-
-
-element {
-  orientation: horizontal;
-  children: [ element-icon, element-text ];
-  spacing: 25px;
-}
-
-
-element-icon {
-    size: 3em;
+    placeholder-color: #7b88a1;
 }
 
 listview {
-    enabled:                     true;
-    columns:                     3;
-    lines:                       5;
-    cycle:                       true;
-    dynamic:                     true;
-    scrollbar:                   false;
-    layout:                      vertical;
-    reverse:                     false;
-    fixed-height:                true;
-    fixed-columns:               true;
-    spacing:                     0px;
-    margin:                      5px;
-    padding:                     10px;
-    border:                      0px solid;
-    border-radius:               0px;
-    background-color:            transparent;
-    cursor:                      "default";
+    background-color: @bg-col;
+    columns: 1;
+    lines: 8;
+    spacing: 5px;
+    border-radius: 8px;
 }
+
+element {
+    background-color: @bg-col;
+    text-color: @fg-col;
+    border-radius: 8px;
+    padding: 8px;
+    spacing: 10px;
+}
+
+element selected {
+    background-color: @accent-col;
+    text-color: #eceff4;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element-icon {
+    background-color: inherit;
+    text-color: inherit;
+    size: 24px;
+    vertical-align: 0.5;
+}
+

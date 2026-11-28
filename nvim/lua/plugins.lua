@@ -1,7 +1,3 @@
--- plugins.lua
--- Requires Neovim 0.12+ (vim.pack)
--- Load this from init.lua with: require("plugins")
-
 ------------------------------------------------------------
 -- Install plugins
 ------------------------------------------------------------
@@ -42,6 +38,7 @@ vim.pack.add({
   "https://github.com/nvim-mini/mini.statusline",
   "https://github.com/nvim-mini/mini.pairs",
   "https://github.com/nvim-mini/mini.hipatterns",
+  "https://github.com/nvim-mini/mini.clue",
   "https://github.com/nvim-mini/mini.indentscope",
   'https://github.com/nvim-mini/mini.icons',
 
@@ -49,7 +46,8 @@ vim.pack.add({
   { src = "https://github.com/ThePrimeagen/harpoon", version = "harpoon2" },
 
   --color scheme
-  "https://github.com/vague-theme/vague.nvim",
+  --"https://github.com/vague-theme/vague.nvim",
+  "https://github.com/srcery-colors/srcery-vim",
 
   -- markdown
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
@@ -151,6 +149,8 @@ vim.lsp.config.clangd = {
     "--header-insertion=never",
   },
   filetypes = { "c", "cpp", "objc", "objcpp" },
+  -- compile_commands.json (e.g. via `bear -- make`) or a plain compile_flags.txt
+  -- both work as root markers; falls back to .git if neither exists yet.
   root_markers = { ".clangd", "compile_commands.json", "compile_flags.txt", ".git" },
 }
 
@@ -258,6 +258,11 @@ require("conform").setup({
 })
 
 ------------------------------------------------------------
+-- Command line popup
+------------------------------------------------------------
+require("cmdline_popup") -- lua/cmdline_popup.lua
+
+------------------------------------------------------------
 -- Link opening
 ------------------------------------------------------------
 require("gx").setup({})
@@ -308,7 +313,52 @@ require("mini.statusline").setup({
   },
 })
 require('mini.pairs').setup()
-require('mini.hipatterns').setup()
+local hipatterns = require('mini.hipatterns')
+hipatterns.setup({
+  highlighters = {
+    -- standalone FIXME, HACK, TODO, NOTE
+    fixme = { pattern = '%f[%w]()FIXME()%f[%W]', group = 'MiniHipatternsFixme' },
+    hack  = { pattern = '%f[%w]()HACK()%f[%W]',  group = 'MiniHipatternsHack'  },
+    todo  = { pattern = '%f[%w]()TODO()%f[%W]',  group = 'MiniHipatternsTodo'  },
+    note  = { pattern = '%f[%w]()NOTE()%f[%W]',  group = 'MiniHipatternsNote'  },
+    -- #rrggbb strings shown in their own color
+    hex_color = hipatterns.gen_highlighter.hex_color(),
+  },
+})
+
+local miniclue = require('mini.clue')
+miniclue.setup({
+  triggers = {
+    { mode = { 'n', 'x' }, keys = '<Leader>' },
+    { mode = 'n', keys = '[' },
+    { mode = 'n', keys = ']' },
+    { mode = 'i', keys = '<C-x>' },           -- built-in completion
+    { mode = { 'n', 'x' }, keys = 'g' },
+    { mode = { 'n', 'x' }, keys = "'" },      -- marks
+    { mode = { 'n', 'x' }, keys = '`' },
+    { mode = { 'n', 'x' }, keys = '"' },      -- registers
+    { mode = { 'i', 'c' }, keys = '<C-r>' },
+    { mode = 'n', keys = '<C-w>' },           -- windows
+    { mode = { 'n', 'x' }, keys = 'z' },
+  },
+  clues = {
+   -- <Leader> group names
+    { mode = { 'n', 'x' }, keys = '<Leader>c', desc = '+Claude / code' },
+    { mode = 'n',          keys = '<Leader>d', desc = '+Diagnostics / debug' },
+    { mode = 'n',          keys = '<Leader>f', desc = '+Find' },
+    { mode = { 'n', 'x' }, keys = '<Leader>g', desc = '+Git' },
+    { mode = 'n',          keys = '<Leader>s', desc = '+Split' },
+
+    miniclue.gen_clues.square_brackets(),
+    miniclue.gen_clues.builtin_completion(),
+    miniclue.gen_clues.g(),
+    miniclue.gen_clues.marks(),
+    miniclue.gen_clues.registers(),
+    miniclue.gen_clues.windows(),
+    miniclue.gen_clues.z(),
+  },
+  window = { delay = 300 },
+})
 require('mini.indentscope').gen_animation.none()
 require('mini.indentscope').setup({
  draw = { animation = function() return 0 end }})
@@ -331,8 +381,8 @@ vim.keymap.set("n", "<M-[>", function() harpoon:list():prev() end, { desc = "Har
 vim.keymap.set("n", "<M-]>", function() harpoon:list():next() end, { desc = "Harpoon: next" })
 
 ------------------------------------------------------------
--- DAP (debugging) 
--- ------------------------------------------------------------
+-- DAP (debugging) — cppdbg (vscode-cpptools, :MasonInstall cpptools) driving GDB,
+------------------------------------------------------------
 local dap = require("dap")
 
 dap.adapters.cppdbg = {
@@ -352,9 +402,9 @@ local gdb_common = {
 
 dap.configurations.c = {
   vim.tbl_extend("force", gdb_common, {
-    name = "(gdb) Launch main",
+    name = "(gdb) Launch main.exe",
     request = "launch",
-    program = "${workspaceFolder}/main.out",
+    program = "${workspaceFolder}/main.exe",
     args = {},
     stopAtEntry = false,
     cwd = "${fileDirname}",

@@ -14,7 +14,7 @@
 
 Plugins managed with  `vim.pack` (Neovim 0.12+)
 
-- `nvim/` — full config (LSP, formatting, DAP, Jupyter notebooks)
+- `nvim/` — full config (LSP, formatting, DAP)
 - `nvim-base/` — generic base without LSP/language-specific setup
 
 ## Other tools 

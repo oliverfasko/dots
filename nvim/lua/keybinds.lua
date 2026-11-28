@@ -59,7 +59,7 @@ map("n", "<C-S-F5>", dap.restart, { desc = "Restart debugging" })
 map("n", "<F23>", dap.step_out, { desc = "Step out" })
 map("n", "<F17>", dap.terminate, { desc = "Stop debugging" })
 
--- ── C/C++: build like the course (g++ -g), output main.exe next to the file ──
+-- ── C/C++: 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "c", "cpp" },
     callback = function(args)

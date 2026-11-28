@@ -30,5 +30,5 @@ vim.opt.softtabstop = 4
 require("plugins")
 require("keybinds")
 
-vim.cmd.colorscheme("vague")
+vim.cmd.colorscheme("srcery")
 

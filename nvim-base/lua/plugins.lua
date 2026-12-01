@@ -48,6 +48,9 @@ vim.pack.add({
 
   -- markdown
   "https://github.com/MeanderingProgrammer/render-markdown.nvim",
+
+  -- auto close / rename HTML & JSX tags
+  "https://github.com/windwp/nvim-ts-autotag",
 })
 
 
@@ -86,6 +89,7 @@ require("nvim-treesitter").setup({
   highlight = { enable = true },
 })
 require("treesitter-context").setup()
+require("nvim-ts-autotag").setup()
 
 ------------------------------------------------------------
 -- File explorer

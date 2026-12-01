@@ -57,6 +57,16 @@ vim.pack.add({
   "https://github.com/rcarriga/nvim-dap-ui",
   "https://github.com/nvim-neotest/nvim-nio",
   "https://github.com/theHamsta/nvim-dap-virtual-text",
+
+  -- discord rich presence
+  "https://github.com/vyfor/cord.nvim",
+
+  -- animations / smooth scrolling
+  "https://github.com/rachartier/tiny-glimmer.nvim",
+  "https://github.com/karb94/neoscroll.nvim",
+
+  -- auto close / rename HTML & JSX tags
+  "https://github.com/windwp/nvim-ts-autotag",
 })
 
 ------------------------------------------------------------
@@ -185,6 +195,7 @@ require("nvim-treesitter").setup({
   highlight = { enable = true },
 })
 require("treesitter-context").setup()
+require("nvim-ts-autotag").setup()
 
 ------------------------------------------------------------
 -- File explorer
@@ -441,3 +452,16 @@ dap.listeners.before.event_exited["dapui_config"] = function() require("dapui").
 
 vim.fn.sign_define("DapBreakpoint", { text = "●", texthl = "DiagnosticError", linehl = "", numhl = "" })
 vim.fn.sign_define("DapStopped", { text = "▶", texthl = "DiagnosticWarn", linehl = "DapStoppedLine", numhl = "" })
+
+------------------------------------------------------------
+-- Discord Rich Presence
+------------------------------------------------------------
+require("cord").setup()
+
+------------------------------------------------------------
+-- Animations / smooth scrolling
+------------------------------------------------------------
+-- defaults: animates yank and paste
+require("tiny-glimmer").setup()
+-- defaults: <C-u> <C-d> <C-b> <C-f> <C-y> <C-e> zt zz zb
+require("neoscroll").setup()

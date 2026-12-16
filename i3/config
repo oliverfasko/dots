@@ -22,7 +22,7 @@ bindsym --release Print exec flameshot gui
 bindsym $mod+q kill
 
 #bindsym $mod+d exec dmenu_run
-bindsym $mod+d exec --no-startup-id "rofi -modi drun,run -show drun"
+bindsym $mod+d exec --no-startup-id "rofi -show combi"
 bindsym Alt+Tab exec --no-startup-id "rofi -combi-modi window -show combi -modi combi -show-icons"
 
 # Use Mouse+$mod to drag floating windows to their wanted position

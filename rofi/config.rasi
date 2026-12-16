@@ -1,5 +1,8 @@
 configuration {
-    modi: "drun,run,window";
+    modi: "combi,drun,run,window,smart:~/.config/rofi/scripts/smart.sh";
+    combi-modi: "smart,drun";
+    combi-hide-mode-prefix: true;
+    display-combi: " Apps ";
     show-icons: true;
     terminal: "kitty";
     drun-display-format: "{name}";
